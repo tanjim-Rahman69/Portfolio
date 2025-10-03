@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futuristic 3D Portfolio</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            color: #fff;
+            background: linear-gradient(120deg, #1a1333 0%, #2d2346 60%, #3a2e5c 100%);
+            overflow-x: hidden;
+        }
+        .animated-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+        .gradient {
+            width: 100vw; height: 100vh;
+            background: radial-gradient(circle at 30% 30%, #a18fff55 0%, #23252600 70%),
+                        radial-gradient(circle at 70% 70%, #00e6e644 0%, #23252600 70%);
+            animation: gradientMove 12s ease-in-out infinite alternate;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 30% 30%, 70% 70%; }
+            100% { background-position: 60% 60%, 40% 40%; }
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a18fff 0%, #00e6e6 100%);
+            box-shadow: 0 0 32px #a18fff88, 0 0 64px #00e6e688;
+            opacity: 0.7;
+            animation: floatParticle 8s infinite ease-in-out;
+        }
+        .particle1 { width: 80px; height: 80px; left: 10vw; top: 20vh; animation-delay: 0s; }
+        .particle2 { width: 60px; height: 60px; left: 70vw; top: 10vh; animation-delay: 2s; }
+        .particle3 { width: 100px; height: 100px; left: 50vw; top: 60vh; animation-delay: 4s; }
+        .particle4 { width: 40px; height: 40px; left: 80vw; top: 80vh; animation-delay: 1s; }
+        .particle5 { width: 120px; height: 120px; left: 20vw; top: 80vh; animation-delay: 3s; }
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-40px) scale(1.1); }
+        }
+        .nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            background: rgba(30, 30, 60, 0.95);
+            box-shadow: 0 4px 24px rgba(80,0,120,0.18);
+            padding: 24px 48px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 24px;
+            font-weight: 700;
+            font-size: 1.15em;
+            letter-spacing: 0.04em;
+            transition: color 0.2s, text-shadow 0.2s;
+            text-shadow: 0 0 8px #a18fff44;
+        }
+        .nav a:hover {
+            color: #a18fff;
+            text-shadow: 0 0 16px #a18fffcc;
+        }
+        .container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 80px;
+            position: relative;
+        }
+        .headline {
+            max-width: 480px;
+        }
+        .headline h1 {
+            font-size: 3.2em;
+            font-weight: 900;
+            margin-bottom: 0.2em;
+            color: #fff;
+            letter-spacing: 0.04em;
+            text-shadow: 0 2px 24px #a18fff88, 0 1px 8px #00e6e688;
+        }
+        .headline h2 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #a18fff;
+            margin-bottom: 1em;
+        }
+        .headline p {
+            font-size: 1.1em;
+            color: #e0e0e0;
+            margin-bottom: 2em;
+        }
+        .actions {
+            display: flex;
+            gap: 24px;
+        }
+        .btn {
+            background: rgba(161,143,255,0.18);
+            color: #fff;
+            padding: 16px 36px;
+            border-radius: 32px;
+            font-size: 1.1em;
+            font-weight: bold;
+            box-shadow: 0 4px 24px #a18fff44, 0 1.5px 8px #fff2, 0 0 24px #00e6e688;
+            border: 1.5px solid #a18fff;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            backdrop-filter: blur(8px);
+            filter: drop-shadow(0 0 16px #a18fff88);
+        }
+        .btn.secondary {
+            background: rgba(30,30,60,0.5);
+            color: #a18fff;
+            border: 2px solid #a18fff;
+            box-shadow: 0 2px 12px #a18fff22, 0 0 24px #00e6e688;
+            filter: drop-shadow(0 0 12px #a18fff88);
+        }
+        .btn:hover {
+            background: #a18fff;
+            color: #232526;
+            box-shadow: 0 8px 32px #a18fffcc, 0 2px 12px #fff4, 0 0 32px #00e6e6cc;
+            filter: drop-shadow(0 0 32px #00e6e6cc);
+        }
+        .shapes {
+            position: relative;
+            width: 480px;
+            height: 340px;
+            filter: drop-shadow(0 8px 32px #a18fff88);
+            perspective: 800px;
+        }
+        .shapes svg {
+            position: absolute;
+            top: 0; left: 0;
+        }
+        @media (max-width: 900px) {
+            .container { flex-direction: column; padding: 40px 20px; }
+            .shapes { width: 320px; height: 220px; margin-top: 40px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="gradient"></div>
+        <div class="particle particle1"></div>
+        <div class="particle particle2"></div>
+        <div class="particle particle3"></div>
+        <div class="particle particle4"></div>
+        <div class="particle particle5"></div>
+    </div>
+    <div class="nav">
+        <a href="/">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#login">Log in</a>
+        <a href="#try" class="btn secondary">Try for free</a>
+    </div>
+    <div class="container">
+        <div class="headline">
+            <h1>Priom Tanjim</h1>
+            <h2>Python Developer & AI Enthusiast</h2>
+            <p>Welcome to my portfolio! Explore my projects, skills, and experience below.</p>
+            <div class="actions">
+                <a href="#projects" class="btn">View Projects</a>
+                <a href="#contact" class="btn secondary">Contact Me</a>
+            </div>
+        </div>
+        <div class="shapes">
+            <!-- SVG geometric shapes for 3D effect, neon glow, isometric style -->
+            <svg width="480" height="340" viewBox="0 0 480 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="120" cy="220" rx="60" ry="30" fill="#a18fff" opacity="0.3" filter="url(#neon)" style="transform: rotateY(20deg);"/>
+                <rect x="200" y="60" width="80" height="80" rx="20" fill="#a18fff" opacity="0.7" filter="url(#neon)" style="transform: rotateX(15deg);"/>
+                <circle cx="350" cy="120" r="40" fill="#a18fff" opacity="0.5" filter="url(#neon)" style="transform: scale(1.1);"/>
+                <polygon points="300,250 340,320 260,320" fill="#a18fff" opacity="0.6" filter="url(#neon)" style="transform: rotateZ(30deg);"/>
+                <circle cx="400" cy="60" r="20" fill="#a18fff" opacity="0.4" filter="url(#neon)" style="transform: scale(0.8);"/>
+                <ellipse cx="320" cy="220" rx="30" ry="15" fill="#a18fff" opacity="0.2" filter="url(#neon)" style="transform: rotateY(-15deg);"/>
+                <defs>
+                    <filter id="neon" x="-50%" y="-50%" width="200%" height="200%">
+                        <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#a18fff" flood-opacity="0.7"/>
+                    </filter>
+                </defs>
+            </svg>
+        </div>
+    </div>
+    <!-- About Section -->
+    <section id="about" style="padding:60px 0 40px 0; text-align:center;">
+        <h2 style="font-size:2em; color:#a18fff; margin-bottom:0.5em;">About Me</h2>
+        <p style="max-width:600px; margin:0 auto; color:#e0e0e0; font-size:1.15em;">I'm a passionate Python developer specializing in AI, web development, and automation. I love building creative solutions and learning new technologies.</p>
+    </section>
+    <!-- Skills Section -->
+    <section id="skills" style="padding:40px 0; text-align:center;">
+        <h2 style="font-size:2em; color:#a18fff; margin-bottom:0.5em;">Skills</h2>
+        <div style="display:flex; justify-content:center; gap:32px; flex-wrap:wrap;">
+            <span style="background:rgba(161,143,255,0.18); color:#fff; padding:12px 32px; border-radius:24px; font-weight:600; box-shadow:0 2px 12px #a18fff22;">Python</span>
+            <span style="background:rgba(161,143,255,0.18); color:#fff; padding:12px 32px; border-radius:24px; font-weight:600; box-shadow:0 2px 12px #a18fff22;">Django</span>
+            <span style="background:rgba(161,143,255,0.18); color:#fff; padding:12px 32px; border-radius:24px; font-weight:600; box-shadow:0 2px 12px #a18fff22;">AI/ML</span>
+            <span style="background:rgba(161,143,255,0.18); color:#fff; padding:12px 32px; border-radius:24px; font-weight:600; box-shadow:0 2px 12px #a18fff22;">Web Development</span>
+            <span style="background:rgba(161,143,255,0.18); color:#fff; padding:12px 32px; border-radius:24px; font-weight:600; box-shadow:0 2px 12px #a18fff22;">Automation</span>
+        </div>
+    </section>
+    <!-- Projects Section -->
+    <section id="projects" style="padding:40px 0; text-align:center;">
+        <h2 style="font-size:2em; color:#a18fff; margin-bottom:0.5em;">Projects</h2>
+        <div style="display:flex; justify-content:center; gap:32px; flex-wrap:wrap;">
+            <div style="background:rgba(30,30,60,0.7); border-radius:24px; box-shadow:0 4px 24px #a18fff44; padding:24px; width:280px;">
+                <h3 style="color:#fff;">AI Media Detector</h3>
+                <p style="color:#e0e0e0;">Detects if an image or video is AI-generated. Built with Python and custom ML models.</p>
+            </div>
+            <div style="background:rgba(30,30,60,0.7); border-radius:24px; box-shadow:0 4px 24px #a18fff44; padding:24px; width:280px;">
+                <h3 style="color:#fff;">Portfolio Website</h3>
+                <p style="color:#e0e0e0;">This site! Designed with Django, modern CSS, and interactive UI/UX features.</p>
+            </div>
+            <div style="background:rgba(30,30,60,0.7); border-radius:24px; box-shadow:0 4px 24px #a18fff44; padding:24px; width:280px;">
+                <h3 style="color:#fff;">Automation Scripts</h3>
+                <p style="color:#e0e0e0;">Python scripts for automating daily tasks, data processing, and more.</p>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section id="contact" style="padding:40px 0 80px 0; text-align:center;">
+        <h2 style="font-size:2em; color:#a18fff; margin-bottom:0.5em;">Contact</h2>
+        <p style="color:#e0e0e0; font-size:1.15em;">Want to work together or have a question? Email me at <a href="mailto:priomtanjim@gmail.com" style="color:#a18fff; text-decoration:underline;">priomtanjim@gmail.com</a></p>
+    </section>
+    </div>
+</body>
+</html>
